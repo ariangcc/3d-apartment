@@ -1,0 +1,28 @@
+{
+  "name": "3d-apartment",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A procedural three.js engine for modelling furniture and rooms at real scale: asset kit, dark room viewer, composed scene with day/night lighting, Cycles light bake.",
+  "type": "module",
+  "exports": {
+    "./vite": "./vite.plugins.js",
+    "./package.json": "./package.json",
+    "./*": "./src/*"
+  },
+  "files": ["src", "public", "vite.plugins.js"],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "textures:ktx2": "npm install --prefix scripts/textures --no-audit --no-fund && node scripts/textures/ktx2.mjs"
+  },
+  "peerDependencies": {
+    "lil-gui": "^0.21.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "lil-gui": "^0.21.0",
+    "three": "^0.169.0",
+    "vite": "^8.3.4"
+  }
+}

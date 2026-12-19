@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ventana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #05060a; overflow: hidden; }
+    canvas { display: block; }
+    #hud {
+      position: fixed; left: 20px; bottom: 20px;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e8dccb; background: rgba(10, 10, 14, .55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 12px 14px; border-radius: 6px; display: grid; gap: 8px; min-width: 240px;
+    }
+    #hud .place { letter-spacing: .14em; text-transform: uppercase; font-size: 11px; opacity: .7; }
+    #hud .clock { font-size: 22px; letter-spacing: .04em; }
+    #hud label { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; }
+    #hud input[type=range] { width: 100%; accent-color: #ffb347; }
+    #hud button {
+      font: inherit; color: inherit; background: transparent;
+      border: 1px solid rgba(232, 220, 203, .35); border-radius: 4px; padding: 3px 8px; cursor: pointer;
+    }
+    #hud button:focus-visible, #hud input:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="place">Ubicación de ejemplo · 49.2827° N, 123.1207° W</div>
+    <div class="clock" id="clock">--:--</div>
+    <div id="sun">sol --</div>
+    <label for="hour">Hora <input id="hour" type="range" min="0" max="24" step="0.25" /></label>
+    <label for="rain">Lluvia <input id="rain" type="range" min="0" max="1" step="0.01" value="0.7" /></label>
+    <button id="live" type="button">Volver a la hora real</button>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

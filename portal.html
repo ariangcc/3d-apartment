@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal · Source en la web</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #07080a; overflow: hidden; }
+    canvas { display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    #hud {
+      position: fixed; left: 16px; bottom: 16px; max-width: calc(100vw - 32px); box-sizing: border-box;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e6ebef; background: rgba(8, 10, 12, .58);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 12px 14px; border-radius: 6px; display: grid; gap: 6px; min-width: 260px;
+    }
+    #hud .title { letter-spacing: .14em; text-transform: uppercase; font-size: 11px; opacity: .75; }
+    #hud .help { opacity: .8; }
+    #hud .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    #hud select { font: inherit; color: inherit; background: #15181c; border: 1px solid #3a4048; border-radius: 4px; }
+    #hud input { accent-color: #49a6ff; }
+    #hud :focus-visible { outline: 2px solid #49a6ff; outline-offset: 2px; }
+    #stats, #status { opacity: .7; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="title">Cámara de pruebas · iluminación Source + portales</div>
+    <div class="help">Arrastra para mirar · WASD para caminar · entra al azul o al naranja · el verde da a la ciudad</div>
+    <div class="row">
+      <label>Recursión
+        <select id="depth">
+          <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option><option value="6">6</option>
+        </select>
+      </label>
+      <label><input id="lm" type="checkbox" /> solo lightmaps (L)</label>
+      <label><input id="autoexp" type="checkbox" /> auto-exposición</label>
+      <label><input id="tour" type="checkbox" /> recorrido</label>
+    </div>
+    <div id="stats"></div>
+    <div id="status"></div>
+  </div>
+  <script type="module" src="/src/portal/main.js"></script>
+</body>
+</html>

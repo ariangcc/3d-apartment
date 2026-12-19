@@ -1,0 +1,11 @@
+{
+  "name": "textures-tools",
+  "private": true,
+  "description": "Dev-only tools for scripts/textures (KTX2 / Basis Universal encoding). Kept out of the app's package.json.",
+  "type": "module",
+  "dependencies": {
+    "ktx2-encoder": "0.6.0",
+    "sharp": "^0.35.5",
+    "ktx-parse": "1.1.0"
+  }
+}

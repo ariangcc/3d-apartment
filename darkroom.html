@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cuarto oscuro</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root { --fg: #e6e1d8; --dim: #8d877c; --line: rgba(230, 225, 216, .14); --acc: #ffb347; --bg: #07080a; --panel: rgba(14, 15, 18, .86); }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden;
+      font: 13px/1.45 ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    #app { position: fixed; inset: 0 0 0 240px; }
+    canvas { display: block; }
+    #side { position: fixed; left: 0; top: 0; bottom: 0; width: 240px; overflow-y: auto; box-sizing: border-box;
+      padding: 14px 10px 20px; background: #0b0c0f; border-right: 1px solid var(--line); }
+    #side h1 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 6px 12px; color: var(--dim); font-weight: 600; }
+    #side h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 14px 6px 4px; font-weight: 500; }
+    #side button { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: none; border: 0;
+      padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+    #side button:hover { background: rgba(255,255,255,.05); }
+    #side button[aria-current="true"] { background: rgba(255, 179, 71, .14); color: #ffd9a3; }
+    #side button .warn { color: #ff7a6b; margin-left: 4px; }
+    #side .salas { display: flex; gap: 4px; margin: 0 0 10px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; }
+    #side .salas button { flex: 1; text-align: center; padding: 5px 4px; color: var(--dim); }
+    #side .salas button[aria-pressed="true"] { background: rgba(255, 179, 71, .14); color: #ffd9a3; }
+    #side .buscar { display: block; width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 6px 9px; font: inherit; color: var(--fg);
+      background: #111317; border: 1px solid var(--line); border-radius: 6px; outline: none; }
+    #side .buscar:focus { border-color: var(--acc); }
+    #side .vacio { color: var(--dim); margin: 10px 8px; font-size: 12px; }
+    #side .all { border: 1px solid var(--line); margin-bottom: 6px; text-align: center; }
+    #info { position: fixed; left: 256px; top: 14px; max-width: min(520px, calc(100vw - 560px)); padding: 12px 14px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px; backdrop-filter: blur(6px); }
+    #info h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+    #info .id { color: var(--dim); font: 11px ui-monospace, Menlo, monospace; }
+    #info .dims { font: 12px ui-monospace, Menlo, monospace; margin: 8px 0 4px; color: #ffd9a3; }
+    #info .meta { font: 11px ui-monospace, Menlo, monospace; color: var(--dim); }
+    #info .err { color: #ff8a7a; font: 11px ui-monospace, Menlo, monospace; margin-top: 6px; white-space: pre-wrap; }
+    #info details { margin-top: 6px; color: #cfc9be; }
+    #info summary { cursor: pointer; color: var(--dim); font-size: 12px; }
+    #info ul { margin: 4px 0; padding-left: 16px; } #info a { color: #9cc3ff; word-break: break-all; }
+    #info p { margin: 4px 0; font-size: 12px; max-height: 30vh; overflow: auto; }
+    #tools { position: fixed; left: 256px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 520px); }
+    #tools button, #tools select { font: inherit; font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+      border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+    #tools button[aria-pressed="true"] { border-color: var(--acc); color: #ffd9a3; }
+    #tools button:focus-visible, #side button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+    #toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: #222; color: #fff; padding: 6px 12px;
+      border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    #toast.on { opacity: 1; }
+    .lbl { font: 11px ui-sans-serif, -apple-system, Arial, sans-serif; color: #f1e6d4; background: rgba(10,10,12,.7); padding: 2px 6px;
+      border-radius: 4px; white-space: nowrap; cursor: pointer; pointer-events: auto; border: 1px solid rgba(255,255,255,.08); }
+    .lbl.bad { color: #ff8a7a; }
+    .lil-gui.root { position: fixed; top: 0; right: 0; max-height: 100vh; overflow-y: auto; }
+    @media (max-width: 760px) {
+      #side { width: 100%; height: 34vh; bottom: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      #app { inset: 34vh 0 0 0; }
+      #info { left: 8px; top: calc(34vh + 8px); max-width: calc(100vw - 16px); }
+      #tools { left: 8px; max-width: calc(100vw - 16px); }
+    }
+  </style>
+</head>
+<body>
+  <nav id="side" aria-label="Assets"><h1>Cuarto oscuro</h1></nav>
+  <div id="app"></div>
+  <section id="info" aria-live="polite"></section>
+  <div id="tools">
+    <button id="b-copy" type="button">Copiar params (JSON)</button>
+    <button id="b-reset" type="button">Restaurar</button>
+    <button id="b-glb" type="button">Exportar GLB</button>
+    <button id="b-wire" type="button" aria-pressed="false">Alambre</button>
+    <button id="b-lights" type="button" aria-pressed="true">Luces</button>
+    <button id="b-spin" type="button" aria-pressed="true">Girar</button>
+    <select id="s-scale" aria-label="Escala">
+      <option value="none">Escala: nada</option>
+      <option value="human">Persona 1.70 m</option>
+      <option value="ruler">Regla</option>
+    </select>
+  </div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/darkroom/main.js"></script>
+</body>
+</html>
